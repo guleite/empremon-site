@@ -48,4 +48,5 @@ Não há painel administrativo. Textos são alterados direto no arquivo `.html` 
 - No original, quatro categorias do blog sem posts (Carretas, Guindautos, Planos de Rigging e Remoções) davam erro 500. Aqui elas abrem a página do blog sem nenhum post.
 - A mensagem que aparece depois do envio de um formulário foi redigida para esta versão, porque o texto do original só aparece com um envio real.
 - O ano do rodapé é atualizado sozinho.
+- A home do original sorteia no servidor um entre três vídeos de abertura a cada visita. Aqui o sorteio é feito no navegador, com os mesmos três vídeos.
 - Fontes (Google Fonts e Adobe Typekit), Google Tag Manager, Google Analytics, vídeos do YouTube e o botão de WhatsApp (whatshelp.io) continuam sendo carregados dos mesmos serviços externos do original.
