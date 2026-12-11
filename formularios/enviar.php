@@ -58,7 +58,8 @@ function responder(bool $ok, string $mensagem, string $slug, string $formId, boo
         }
         echo $js;
     } else {
-        $destino = '/' . ($slug !== '' ? $slug : '') . '?envio=' . ($ok ? 'ok' : 'erro') . '&msg=' . rawurlencode($mensagem);
+        // caminho relativo: funciona no dominio principal ou em subpasta
+        $destino = '../' . ($slug !== '' ? $slug . '/' : '') . '?envio=' . ($ok ? 'ok' : 'erro') . '&msg=' . rawurlencode($mensagem);
         header('Location: ' . $destino, true, 303);
     }
     exit;
@@ -78,6 +79,10 @@ if (empty($_POST) && (int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
 
 $dadosDir = __DIR__ . '/dados';
 if (!is_dir($dadosDir)) { @mkdir($dadosDir, 0755, true); }
+// garante que a pasta de envios nunca fique aberta ao navegador
+if (!is_file($dadosDir . '/.htaccess')) {
+    @file_put_contents($dadosDir . '/.htaccess', "Require all denied\nDeny from all\n");
+}
 
 // Limite simples de envios por IP
 $ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';

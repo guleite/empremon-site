@@ -1,19 +1,21 @@
 # Site Empremon
 
-Cópia estática do site https://www.empremon.com.br, preparada para hospedagem na Hostinger (Apache ou LiteSpeed com PHP 8.1 ou superior).
+Cópia estática do site https://www.empremon.com.br, feita em HTML, CSS e JavaScript.
 
-As páginas são arquivos HTML prontos. O PHP só entra no envio dos quatro formulários.
+Cada página é uma pasta com um `index.html` dentro, e todos os links são relativos. Por isso o site abre em qualquer hospedagem, no domínio principal ou numa subpasta, sem configuração no servidor.
+
+A única parte que não é HTML é o arquivo `formularios/enviar.php`, que recebe os quatro formulários e envia o e-mail. Ele precisa de uma hospedagem com PHP 8.1 ou superior, como a Hostinger, que já vem pronta para isso. Em hospedagens sem PHP o site abre normalmente, mas os formulários não enviam.
 
 ## O que tem em cada pasta
 
 | Caminho | Conteúdo |
 | --- | --- |
-| `index.html` e demais `.html` | As 51 páginas do site, com o mesmo HTML do original |
+| `index.html` e as pastas de cada página (`equipamentos/`, `servicos/`, `blog/` etc.) | As 51 páginas do site, com o mesmo HTML do original |
 | `assets/` | CSS, JavaScript, ícones e fotos de fundo do layout |
 | `media/` | Fotos dos equipamentos, serviços e portfólios, e os PDFs das tabelas técnicas |
 | `equipamento/<nome>/tabelas/` | Conteúdo das janelas "Tabela de cargas", "Tabela de alcance" e "Tabela de dimensões" |
 | `formularios/` | Recebimento dos formulários (`enviar.php`) e configuração (`config.php`) |
-| `.htaccess` | Endereços sem `.html`, página de erro 404 e bloqueio de pastas internas |
+| `.htaccess` | Opcional: página de erro 404 e bloqueio da listagem de pastas na Hostinger |
 
 ## Como publicar na Hostinger
 
@@ -39,7 +41,7 @@ Depois de publicar, envie um teste em cada formulário e confirme a chegada do e
 
 ## Como editar o conteúdo
 
-Não há painel administrativo. Textos são alterados direto no arquivo `.html` da página, e fotos são trocadas substituindo o arquivo em `media/` por outro com o mesmo nome. O menu, o cabeçalho e o rodapé se repetem em todos os arquivos, então uma mudança neles precisa ser feita em todas as páginas.
+Não há painel administrativo. Textos são alterados direto no `index.html` da pasta da página (por exemplo, `equipamentos/guindastes/index.html`), e fotos são trocadas substituindo o arquivo em `media/` por outro com o mesmo nome. O menu, o cabeçalho e o rodapé se repetem em todos os arquivos, então uma mudança neles precisa ser feita em todas as páginas.
 
 ## Diferenças em relação ao site original
 

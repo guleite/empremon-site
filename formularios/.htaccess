@@ -1,0 +1,5 @@
+# Bloqueia o acesso direto ao arquivo de configuracao
+<Files "config.php">
+  Require all denied
+  Deny from all
+</Files>
