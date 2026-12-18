@@ -1,3 +1,9 @@
 # Opcional. O site funciona sem este arquivo; ele so melhora a hospedagem Apache/LiteSpeed (Hostinger).
 Options -Indexes
 ErrorDocument 404 /404.html
+
+# FASE DE TESTE: impede que o Google indexe esta copia (paginas, fotos e PDFs).
+# Remover este bloco, e as tags <meta name="robots"> das paginas, antes de apontar o dominio.
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>

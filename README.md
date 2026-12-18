@@ -28,6 +28,20 @@ Depois da primeira publicação, a Hostinger publica de novo sozinha a cada alte
 
 Passo a passo oficial (em inglês): https://www.hostinger.com/support/1583302-how-to-deploy-a-git-repository-in-hostinger/
 
+## Fase de teste (bloqueio de indexação ligado)
+
+Enquanto o site novo roda num endereço de teste, todas as páginas têm a tag `<meta name="robots" content="noindex, nofollow">` e o `.htaccess` envia o cabeçalho `X-Robots-Tag: noindex, nofollow` para fotos e PDFs. Assim o Google não indexa a cópia enquanto o site antigo segue no ar.
+
+Antes de apontar o domínio `empremon.com.br` para a Hostinger:
+
+1. Remover a tag `<meta name="robots" ...>` de todas as páginas e o bloco "FASE DE TESTE" do `.htaccess`. Se continuarem lá, o site some do Google.
+2. Redirecionar com 301 a versão sem `www` e a versão `http` para `https://www.empremon.com.br`.
+3. Trocar o `sitemap.xml` e o `robots.txt` herdados (apontam para `empremon.com`) por versões com as páginas reais.
+4. Conferir se os endereços antigos sem barra final (`/equipamentos`) redirecionam para os novos (`/equipamentos/`).
+5. Copiar os registros de e-mail (MX) se os servidores de DNS do domínio forem trocados.
+
+Referência do Google sobre bloqueio de indexação: https://developers.google.com/search/docs/crawling-indexing/block-indexing
+
 ## Formulários
 
 Abra `formularios/config.php` e ajuste:
