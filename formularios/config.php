@@ -11,10 +11,10 @@ return [
     'remetente_nome' => 'Site Empremon',
 
     'destinatarios' => [
-        'entre-em-contato'       => 'empremon@empremon.com',
-        'trabalhe-conosco'       => 'empremon@empremon.com',
-        'formulario-de-locacao'  => 'empremon@empremon.com',
-        'formulario-de-vistoria' => 'empremon@empremon.com',
+        'entre-em-contato'       => 'empremon@empremon.com, contato@empremon.com.br',
+        'trabalhe-conosco'       => 'empremon@empremon.com, contato@empremon.com.br',
+        'formulario-de-locacao'  => 'empremon@empremon.com, contato@empremon.com.br',
+        'formulario-de-vistoria' => 'empremon@empremon.com, contato@empremon.com.br',
     ],
 
     // Guarda uma copia de cada envio em formularios/dados/ (pasta bloqueada para o navegador)
