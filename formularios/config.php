@@ -5,9 +5,9 @@
  * Para mais de um destinatario, separe por virgula: 'a@empresa.com, b@empresa.com'
  */
 return [
-    // Endereco que aparece como remetente. Precisa ser uma conta do proprio dominio
-    // criada na Hostinger, senao a mensagem pode cair em spam ou ser recusada.
-    'remetente'      => 'site@empremon.com.br',
+    // Endereco que aparece como remetente. Com SMTP do Microsoft 365, precisa ser a propria
+    // conta usada no login (definida em config.local.php, que tem prioridade sobre este arquivo).
+    'remetente'      => 'contato@empremon.com.br',
     'remetente_nome' => 'Site Empremon',
 
     'destinatarios' => [

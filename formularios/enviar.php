@@ -8,6 +8,15 @@ mb_internal_encoding('UTF-8');
 date_default_timezone_set('America/Sao_Paulo');
 
 $config = require __DIR__ . '/config.php';
+// Dados do servidor SMTP (usuario e senha) ficam so no servidor, fora do GitHub.
+// Primeiro procura fora da pasta publica (pasta do dominio na Hostinger), depois em formularios/.
+foreach ([dirname(__DIR__, 2) . '/empremon-formularios.php', __DIR__ . '/config.local.php'] as $arquivoLocal) {
+    if (is_readable($arquivoLocal)) {
+        $config = array_replace($config, (array)require $arquivoLocal);
+        break;
+    }
+}
+require __DIR__ . '/smtp.php';
 
 $equipamentos = [
     '5' => 'Carreta Extensiva', '11' => 'Carreta Prancha 3 Eixos Rebaixada', '9' => 'MD 300 C', '13' => 'MD 45007',
@@ -197,10 +206,30 @@ if ($anexo && is_readable($anexo['tmp'])) {
     $cabecalhos[] = 'Content-Transfer-Encoding: 8bit';
     $mensagem = $corpo;
 }
-$enviado = $para !== '' && @mail($para, mb_encode_mimeheader($assunto, 'UTF-8', 'B'), $mensagem, implode("\r\n", $cabecalhos), '-f' . $limpar($config['remetente']));
+$falha = '';
+if ($para === '') {
+    $falha = 'sem destinatario configurado';
+} elseif (!empty($config['smtp']['host'])) {
+    $lista = array_values(array_filter(array_map('trim', explode(',', $para))));
+    $todos = array_merge([
+        'Date: ' . date('r'),
+        'To: ' . implode(', ', $lista),
+        'Subject: ' . mb_encode_mimeheader($assunto, 'UTF-8', 'B'),
+        'Message-ID: <' . bin2hex(random_bytes(16)) . '@' . substr(strrchr($limpar($config['remetente']), '@'), 1) . '>',
+    ], $cabecalhos);
+    $falha = smtp_enviar($config['smtp'], $limpar($config['remetente']), $lista, implode("\r\n", $todos), $mensagem);
+    if ($falha !== '') {
+        // Registra o erro do SMTP e tenta pelo envio padrao da hospedagem, para o formulario nao parar
+        @file_put_contents($dadosDir . '/erros.log', date('c') . " SMTP falhou ($slug, $idEnvio): $falha\n", FILE_APPEND | LOCK_EX);
+        $falha = @mail($para, mb_encode_mimeheader($assunto, 'UTF-8', 'B'), $mensagem, implode("\r\n", $cabecalhos), '-f' . $limpar($config['remetente'])) ? '' : 'SMTP e mail() falharam';
+    }
+} elseif (!@mail($para, mb_encode_mimeheader($assunto, 'UTF-8', 'B'), $mensagem, implode("\r\n", $cabecalhos), '-f' . $limpar($config['remetente']))) {
+    $falha = 'mail() recusou';
+}
+$enviado = $falha === '';
 
 if (!$enviado) {
-    @file_put_contents($dadosDir . '/erros.log', date('c') . " falha no envio de e-mail ($slug, $idEnvio)\n", FILE_APPEND | LOCK_EX);
+    @file_put_contents($dadosDir . '/erros.log', date('c') . " falha no envio de e-mail ($slug, $idEnvio): $falha\n", FILE_APPEND | LOCK_EX);
     responder(false, 'Tivemos um problema ao enviar sua mensagem. Por favor, ligue para 61 3262-1111 ou escreva para empremon@empremon.com.', $slug, $form['id'], $ajax);
 }
 responder(true, 'Recebemos seus dados e entraremos em contato em breve.', $slug, $form['id'], $ajax);

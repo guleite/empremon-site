@@ -1,5 +1,4 @@
-# Bloqueia o acesso direto ao arquivo de configuracao
-<Files "config.php">
+# Bloqueia o acesso direto aos arquivos de configuracao e de envio
+<FilesMatch "^(config|config\.local|config\.local\.exemplo|smtp)\.php$">
   Require all denied
-  Deny from all
-</Files>
+</FilesMatch>
