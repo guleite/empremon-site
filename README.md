@@ -28,26 +28,24 @@ Depois da primeira publicação, a Hostinger publica de novo sozinha a cada alte
 
 Passo a passo oficial (em inglês): https://www.hostinger.com/support/1583302-how-to-deploy-a-git-repository-in-hostinger/
 
-## Fase de teste (bloqueio de indexação ligado)
+## Site no ar (www.empremon.com.br)
 
-Enquanto o site novo roda num endereço de teste, todas as páginas têm a tag `<meta name="robots" content="noindex, nofollow">` e o `.htaccess` envia o cabeçalho `X-Robots-Tag: noindex, nofollow` para fotos e PDFs. Assim o Google não indexa a cópia enquanto o site antigo segue no ar.
+- O endereço oficial é `https://www.empremon.com.br`. O `.htaccess` manda com 301 para ele qualquer outro endereço: sem `www`, `http` e o endereço temporário da Hostinger.
+- Cada página tem a tag `<link rel="canonical">` com o próprio endereço no `www`.
+- `sitemap.xml` lista as páginas reais (as categorias vazias do blog ficaram de fora) e o `robots.txt` aponta para ele.
+- As páginas de erro (404, 422, 500) continuam com `noindex`.
+- Os endereços antigos sem barra final (`/equipamentos`) redirecionam para a versão com barra (`/equipamentos/`).
 
-Antes de apontar o domínio `empremon.com.br` para a Hostinger:
-
-1. Remover a tag `<meta name="robots" ...>` de todas as páginas e o bloco "FASE DE TESTE" do `.htaccess`. Se continuarem lá, o site some do Google.
-2. Redirecionar com 301 a versão sem `www` e a versão `http` para `https://www.empremon.com.br`.
-3. Trocar o `sitemap.xml` e o `robots.txt` herdados (apontam para `empremon.com`) por versões com as páginas reais.
-4. Conferir se os endereços antigos sem barra final (`/equipamentos`) redirecionam para os novos (`/equipamentos/`).
-5. Copiar os registros de e-mail (MX) se os servidores de DNS do domínio forem trocados.
-
-Referência do Google sobre bloqueio de indexação: https://developers.google.com/search/docs/crawling-indexing/block-indexing
+Depois da troca de domínio: cadastrar o site no Google Search Console, enviar o `sitemap.xml` e pedir a indexação das páginas principais.
 
 ## Formulários
 
 Abra `formularios/config.php` e ajuste:
 
-- `remetente`: uma conta de e-mail criada na Hostinger no próprio domínio do site (por exemplo `site@empremon.com.br`). Sem isso as mensagens podem ser recusadas ou cair em spam.
-- `destinatarios`: quem recebe cada formulário. Todos estão apontando para `empremon@empremon.com`, o e-mail que aparece no rodapé do site.
+- `remetente`: a conta que envia (hoje `contato@empremon.com.br`, pelo SMTP do Microsoft 365).
+- `destinatarios`: quem recebe cada formulário (hoje `empremon@empremon.com` e `contato@empremon.com.br`).
+
+Usuário e senha do SMTP não ficam no GitHub. Ficam num arquivo só no servidor, fora da pasta pública: `domains/SEU-DOMINIO/empremon-formularios.php` (modelo em `formularios/config.local.exemplo.php`). Se o SMTP falhar, o formulário registra o erro em `formularios/dados/erros.log` e envia pelo e-mail padrão da hospedagem.
 
 Cada envio também fica gravado em `formularios/dados/`, em um arquivo CSV por formulário, que abre no Excel. Os currículos anexados ficam na mesma pasta. Ela é bloqueada para o navegador e só pode ser lida pelo Gerenciador de Arquivos ou por FTP.
 

@@ -1,9 +1,20 @@
-# Opcional. O site funciona sem este arquivo; ele so melhora a hospedagem Apache/LiteSpeed (Hostinger).
+# Configuracao do servidor (Apache/LiteSpeed na Hostinger)
 Options -Indexes
 ErrorDocument 404 /404.html
 
-# FASE DE TESTE: impede que o Google indexe esta copia (paginas, fotos e PDFs).
-# Remover este bloco, e as tags <meta name="robots"> das paginas, antes de apontar o dominio.
-<IfModule mod_headers.c>
-  Header set X-Robots-Tag "noindex, nofollow"
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Endereco unico do site: https://www.empremon.com.br
+  # Qualquer outro endereco (sem www, endereco temporario da Hostinger) vai para o www com 301.
+  # A pasta .well-known fica de fora para a emissao do certificado SSL funcionar.
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{HTTP_HOST} !^www\.empremon\.com\.br$ [NC]
+  RewriteRule ^ https://www.empremon.com.br%{REQUEST_URI} [L,R=301]
+
+  # http -> https (tambem reconhece https vindo de proxy, para nao entrar em loop)
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://www.empremon.com.br%{REQUEST_URI} [L,R=301]
 </IfModule>

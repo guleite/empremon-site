@@ -1,15 +1,4 @@
-Sitemap: https://empremon.com/sitemap.xml
-User-agent: Googlebot
-Disallow:
-User-agent: Slurp
-Disallow:
-User-agent: MSNBot
-Disallow:
-User-agent: Googlebot-Image
-Disallow:
-User-agent: yahoo-mmcrawler
-Disallow:
-User-agent: psbot
-Disallow:
 User-agent: *
-Disallow:
+Disallow: /formularios/
+
+Sitemap: https://www.empremon.com.br/sitemap.xml

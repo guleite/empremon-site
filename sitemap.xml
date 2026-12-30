@@ -1,23 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url>
- <loc>https://empremon.com</loc>
- <lastmod>2017-09-29</lastmod>
- <changefreq>weekly</changefreq>
- <priority>0.5</priority>
-</url>
-<url>
- <loc>https://empremon.com/404.html</loc>
- <changefreq>weekly</changefreq>
-</url>
-<url>
- <loc>https://empremon.com/422.html</loc>
- <lastmod>2017-09-29</lastmod>
- <changefreq>weekly</changefreq>
-</url>
-<url>
- <loc>https://empremon.com/500.html</loc>
- <lastmod>2017-09-29</lastmod>
- <priority>0.5</priority>
-</url>
+  <url><loc>https://www.empremon.com.br/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/blog/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/entre-em-contato/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamentos/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/formulario-de-locacao/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/formulario-de-vistoria/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/servicos/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/solicitar-cotacao/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/solicitar-locacao/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/trabalhe-conosco/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/blog/os-guindastes-e-suas-caracteristicas/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/carreta-extensiva/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/carreta-prancha-4-eixos-reta/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/f0a81f7f-0248-4fa7-b36b-d2a467617cd1/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/f2f9a6fb-a0a8-4dfc-9a11-211cf949171b/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/jcb-540-170/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/luna-32507/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/luna-36500/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/md-300-c/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/md-43607/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/md-45-dc664b3b-da4b-4c38-a68d-e78ab9687842/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/md-600/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/pk-42502/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/pkk-23000-b/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/sac-1300s/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/sac2200/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/stc-1000/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/stc-75/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/stc-900t5/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/tms-760-e-grove/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamentos/carretas/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamentos/guindastes/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamentos/guindautos/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamentos/manipuladores-telescopicos/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/portfolios/meu-evento/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/portfolios/mudancas/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/portfolios/publicidade/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/servico/icamento-pre-moldados/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/servico/plano-de-rigging-5bce537a-fb47-491e-9f43-b648a8eb09ed/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/servico/remocoes/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/servico/transportes/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/carretas/transporte/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/guindastes/icamento/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/guindautos/icamento/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/guindautos/transporte/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.empremon.com.br/equipamento/manipuladores-telescopicos/icamento/</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>
